@@ -1,0 +1,43 @@
+[
+  {
+    "marketId": "MARKET-2024-PRES-001",
+    "eventTicker": "PRES-2024",
+    "title": "Will Donald Trump be elected President in 2024?",
+    "description": "Market resolves based on the official 2024 US Presidential Election results",
+    "category": "Politics",
+    "resolutionDate": "2024-11-05T00:00:00Z",
+    "closeDate": "2024-11-04T23:59:59Z",
+    "active": true,
+    "resolutionSource": "Associated Press election results"
+  },
+  {
+    "marketId": "MARKET-BTC-100K-2024",
+    "eventTicker": "CRYPTO-2024",
+    "title": "Bitcoin to reach $100,000 before 2025?",
+    "description": "Resolves Yes if BTC/USD hits $100k or higher before January 1, 2025",
+    "category": "Economics",
+    "resolutionDate": "2024-12-31T23:59:59Z",
+    "closeDate": "2024-12-31T12:00:00Z",
+    "active": true,
+    "resolutionSource": "Bloomberg terminal price data"
+  },
+  {
+    "marketId": "MARKET-NBA-LAKERS-2024",
+    "eventTicker": "NBA-2024",
+    "title": "Los Angeles Lakers to win NBA Finals 2024",
+    "category": "Sports",
+    "resolutionDate": "2024-06-20T00:00:00Z",
+    "active": false
+  },
+  {
+    "marketId": "MARKET-INFLATION-Q1-2024",
+    "eventTicker": "ECON-2024",
+    "title": "US inflation below 3 percent in first quarter 2024",
+    "description": "Average CPI inflation rate for January, February, and March 2024",
+    "category": "Economics",
+    "resolutionDate": "2024-04-15T00:00:00Z",
+    "active": true,
+    "resolutionSource": "Bureau of Labor Statistics"
+  }
+]
+

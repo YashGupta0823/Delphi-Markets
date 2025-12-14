@@ -1,0 +1,44 @@
+[
+  {
+    "conditionId": "0x1234567890abcdef1234567890abcdef12345678",
+    "assetId": "0xabcdef1234567890abcdef1234567890abcdef12",
+    "title": "Will Donald Trump win the 2024 US Presidential Election?",
+    "description": "This market resolves to Yes if Donald Trump wins the 2024 US Presidential Election, otherwise No.",
+    "category": "Politics",
+    "resolutionDate": "2024-11-05T00:00:00Z",
+    "closeDate": "2024-11-04T23:59:59Z",
+    "active": true,
+    "resolutionSource": "US Election Commission official results"
+  },
+  {
+    "conditionId": "0x2345678901bcdef1234567890abcdef1234567890",
+    "assetId": "0xbcdef1234567890abcdef1234567890abcdef123",
+    "title": "Will Bitcoin price exceed $100,000 by end of 2024?",
+    "description": "Resolves to Yes if BTC/USD price reaches or exceeds $100,000 at any point before 2024-12-31 23:59:59 UTC",
+    "category": "Crypto",
+    "resolutionDate": "2024-12-31T23:59:59Z",
+    "closeDate": "2024-12-30T23:59:59Z",
+    "active": true,
+    "resolutionSource": "CoinGecko closing price"
+  },
+  {
+    "conditionId": "0x3456789012cdef1234567890abcdef1234567890ab",
+    "title": "Will the Lakers win the 2024 NBA Championship?",
+    "description": null,
+    "category": "Sports",
+    "resolutionDate": "2024-06-20T00:00:00Z",
+    "closeDate": null,
+    "active": false,
+    "resolutionSource": null
+  },
+  {
+    "conditionId": "0x4567890123def1234567890abcdef1234567890abcd",
+    "assetId": "0xcdef1234567890abcdef1234567890abcdef1234",
+    "title": "Will inflation rate be below 3% in Q1 2024?",
+    "description": "US CPI inflation rate for Q1 2024 (Jan-Mar average)",
+    "category": "Economics",
+    "resolutionDate": "2024-04-15T00:00:00Z",
+    "active": true
+  }
+]
+
