@@ -39,6 +39,17 @@ class MatchResult:
     - 'kalshi_entities': List[str] of entities from Kalshi market
     """
     
+    annotations: Dict[str, Any] = field(default_factory=dict)
+    """Metadata annotations (not used as filters, stored for reference).
+    
+    Contains:
+    - 'polymarket_category': Optional[str]
+    - 'kalshi_category': Optional[str]
+    - 'polymarket_close_time': Optional[str] (ISO format)
+    - 'kalshi_close_time': Optional[str] (ISO format)
+    - 'event_type': Optional[str] (from Kalshi event_ticker or Polymarket category)
+    """
+    
     date_diff_days: Optional[int] = None
     """Absolute difference in resolution dates (days), if both dates available."""
     
@@ -75,6 +86,7 @@ class MatchResult:
             "signals": self.signals,
             "explanation": self.explanation,
             "matching_features": self.matching_features,
+            "annotations": self.annotations,
             "is_ambiguous": self.is_ambiguous,
         }
         

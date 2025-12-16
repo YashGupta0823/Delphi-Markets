@@ -76,4 +76,3 @@ class TextProcessor:
         """
         combined = TextProcessor.combine_title_description(market_title, market_description)
         return TextProcessor.normalize(combined)
-

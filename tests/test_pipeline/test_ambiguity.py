@@ -107,12 +107,18 @@ def test_non_ambiguous_match(embedding_generator):
         min_confidence=0.0,
     )
     
-    # Should find one clear match
-    assert len(matches) == 1
-    match = matches[0]
+    # Should find matches (top N per Polymarket market, similarity >= threshold)
+    # With recall-first matching, we may get multiple matches
+    assert len(matches) > 0
     
-    # Should not be ambiguous
-    assert not match.is_ambiguous
-    assert match.competing_kalshi_ids is None
-    assert "Ambiguous match" not in match.explanation
+    # Find the best match (highest similarity)
+    best_match = max(matches, key=lambda m: m.signals.get("semantic_similarity", 0.0))
+    
+    # Should not be ambiguous (ambiguity checking disabled in recall-first pass)
+    assert not best_match.is_ambiguous
+    assert best_match.competing_kalshi_ids is None
+    assert "Ambiguous match" not in best_match.explanation
+    
+    # Best match should be the clear one (kalshi-clear)
+    assert best_match.kalshi_market_id == "kalshi-clear"
 

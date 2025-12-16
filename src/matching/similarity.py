@@ -1,7 +1,6 @@
 """Similarity calculation functions."""
 
 import numpy as np
-from typing import Tuple
 
 
 def cosine_similarity(vec1: np.ndarray, vec2: np.ndarray) -> float:
@@ -62,4 +61,3 @@ def semantic_similarity(
     # For sentence transformer embeddings, cosine similarity is typically [0, 1]
     # Clip to ensure we're in this range (shouldn't be necessary, but defensive)
     return max(0.0, min(1.0, similarity))
-

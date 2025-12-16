@@ -65,8 +65,8 @@ class EmbeddingGenerator:
                 logger.debug(f"Using cached embedding for {market.platform}:{market.market_id}")
                 return cached_embedding
         
-        # Generate embedding
-        text = TextProcessor.combine_title_description(market.title, market.description)
+        # Generate embedding from enriched text
+        text = self._build_embedding_text(market)
         embedding = self.model.encode(text, convert_to_numpy=True)
         
         # Save to cache
@@ -104,7 +104,7 @@ class EmbeddingGenerator:
         # Generate embeddings for uncached markets in batch
         if uncached_markets:
             texts = [
-                TextProcessor.combine_title_description(m.title, m.description)
+                self._build_embedding_text(m)
                 for m in uncached_markets
             ]
             batch_embeddings = self.model.encode(texts, convert_to_numpy=True, show_progress_bar=False)
@@ -117,6 +117,46 @@ class EmbeddingGenerator:
         
         return embeddings
     
+    def _build_embedding_text(self, market: Market) -> str:
+        """Build enriched text for embedding generation.
+        
+        Creates a structured text string with title, description, category, and type
+        to provide more context for semantic matching.
+        
+        Args:
+            market: Market object.
+            
+        Returns:
+            Enriched text string for embedding.
+        """
+        parts = []
+        
+        if market.platform == "polymarket":
+            parts.append(f"Title: {market.title}")
+            if market.description:
+                parts.append(f"Description: {market.description}")
+            if market.category:
+                parts.append(f"Category: {market.category}")
+            # Market type: binary (Yes/No) is implicit
+            parts.append("Market type: binary")
+        elif market.platform == "kalshi":
+            parts.append(f"Title: {market.title}")
+            if market.description:
+                parts.append(f"Description: {market.description}")
+            # Extract event_ticker from raw_data if available
+            event_ticker = market.raw_data.get("event_ticker") or market.raw_data.get("eventTicker")
+            if event_ticker:
+                parts.append(f"Event: {event_ticker}")
+            if market.category:
+                parts.append(f"Category: {market.category}")
+            # Resolution source or rules
+            if market.resolution_source:
+                parts.append(f"Resolution source: {market.resolution_source}")
+            elif market.raw_data.get("rules"):
+                parts.append(f"Rules: {market.raw_data.get('rules')}")
+        
+        return ". ".join(parts) if parts else market.title
+    
     def _get_cache_key(self, market: Market) -> str:
         """Generate cache key for a market.
         
@@ -128,7 +168,7 @@ class EmbeddingGenerator:
         Returns:
             Cache key string.
         """
-        text = TextProcessor.combine_title_description(market.title, market.description)
+        text = self._build_embedding_text(market)
         text_hash = hashlib.md5(text.encode('utf-8')).hexdigest()
         return f"{market.platform}_{market.market_id}_{text_hash}"
     

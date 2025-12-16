@@ -26,4 +26,3 @@ class ConfidenceScorer:
         # MVP: confidence = score (no adjustments)
         # Clip to ensure valid range
         return max(0.0, min(1.0, score))
-

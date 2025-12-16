@@ -1,5 +1,6 @@
 # API clients
 requests>=2.31.0
+cryptography>=41.0.0  # Required for Kalshi API RSA signature authentication
 
 # Data processing
 numpy>=1.24.0
